@@ -6,6 +6,27 @@ detects recurring payments and subscriptions, and shows where the money goes.
 - **Backend**: Java 17, Spring Boot 3 REST API, PostgreSQL (schema managed by Flyway)
 - **Frontend**: React 18 + Vite, charts with Recharts
 
+![Dashboard with income, spending, categories and top merchants](docs/dashboard.png)
+
+*All data shown is made up by `scripts/generate_sample_csv.py`.*
+
+## Start here
+
+If you only have a few minutes, look at these:
+
+1. [`RecurringPaymentDetector`](backend/src/main/java/com/abhinavmishra/finance/recurring/RecurringPaymentDetector.java): finds repeating payments from the gaps between dates and how steady the amounts are.
+2. [`MerchantNormalizer`](backend/src/main/java/com/abhinavmishra/finance/categorize/MerchantNormalizer.java): turns messy bank text into one clean merchant name.
+3. [`ApiIntegrationTest`](backend/src/test/java/com/abhinavmishra/finance/web/ApiIntegrationTest.java): runs the whole API, from CSV import to analytics.
+
+## Results and limits
+
+- 45 back-end tests pass. The front end has no automated tests yet.
+- On 10 generated datasets (12,344 transactions in total), the detector found all 8 recurring payments every time and flagged nothing else. The same 8 payments appear in each dataset, so this doesn't show how it does on real bank data.
+- Categories come from keyword rules, not machine learning. Their accuracy on real data hasn't been measured.
+- There is no login, so run it on your own computer only.
+
+![Recurring payments found in the sample data](docs/recurring-payments.png)
+
 ## Features
 
 - **CSV import** that adapts to the bank's format: finds the date, description, and
